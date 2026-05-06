@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprobador de Anagramas - Diana Gallardo</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; }
+        .container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; box-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+        input { display: block; margin-bottom: 10px; padding: 8px; width: 200px; }
+        button { padding: 10px 15px; cursor: pointer; background-color: #007BFF; color: white; border: none; border-radius: 4px; }
+        #resultado { margin-top: 15px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>¿Es un anagrama?</h2>
+    <input type="text" id="palabra1" placeholder="Primera palabra (ej. listen)">
+    <input type="text" id="palabra2" placeholder="Segunda palabra (ej. silent)">
+    <button onclick="comprobar()">Comprobar</button>
+    
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function esAnagrama(str1, str2) {
+        const limpiar = (str) => str.replace(/\s+/g, '').toLowerCase().split('').sort().join('');
+        
+        if (str1.length !== str2.length) return false;
+
+        return limpiar(str1) === limpiar(str2);
+    }
+
+    function comprobar() {
+        const p1 = document.getElementById('palabra1').value;
+        const p2 = document.getElementById('palabra2').value;
+        const visual = document.getElementById('resultado');
+
+        if (p1 === "" || p2 === "") {
+            visual.innerText = "Por favor, escribe ambas palabras.";
+            visual.style.color = "orange";
+            return;
+        }
+
+        if (esAnagrama(p1, p2)) {
+            visual.innerText = "Sí";
+            visual.style.color = "green";
+        } else {
+            visual.innerText = "No";
+            visual.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>

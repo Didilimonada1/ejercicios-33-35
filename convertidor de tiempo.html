@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Segundos - Diana Gallardo</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #eef2f3; }
+        .box { background: white; padding: 30px; border-radius: 10px; shadow: 0 4px 6px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #0056b3; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #004494; }
+        #resultado { margin-top: 20px; font-size: 1.1em; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Convertir Segundos</h3>
+    <input type="number" id="segundosInput" placeholder="Ingresa total de segundos">
+    <button onclick="convertirTiempo()">Convertir</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function convertirTiempo() {
+
+        const totalSegundos = parseInt(document.getElementById('segundosInput').value);
+        const visual = document.getElementById('resultado');
+
+        if (isNaN(totalSegundos) || totalSegundos < 0) {
+            visual.innerText = "Por favor, ingresa un número válido.";
+            return;
+        }
+
+        const horas = Math.floor(totalSegundos / 3600);
+        
+        const minutos = Math.floor((totalSegundos % 3600) / 60);
+        
+        const segundos = totalSegundos % 60;
+
+        visual.innerText = totalSegundos + " segundos corresponden a " + 
+                           horas + "h, " + minutos + "m y " + segundos + " s";
+    }
+</script>
+
+</body>
+</html>

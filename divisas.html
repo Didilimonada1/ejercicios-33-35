@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Tipo de Cambio - Diana Gallardo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f9; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 300px; }
+        h2 { color: #333; margin-top: 0; font-size: 1.2em; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9em; color: #666; }
+        input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1em; }
+        button:hover { background-color: #218838; }
+        #resultado { margin-top: 20px; padding: 10px; border-top: 1px solid #eee; text-align: center; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Conversor de Divisas</h2>
+    
+    <label for="cantidad">Cantidad:</label>
+    <input type="number" id="cantidad" placeholder="Ej. 100" step="0.01">
+    
+    <label for="tasa">Tipo de cambio:</label>
+    <input type="number" id="tasa" placeholder="Ej. 0.85" step="0.0001">
+    
+    <button onclick="calcular()">Calcular</button>
+    
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function calcular() {
+
+        const cantidad = parseFloat(document.getElementById('cantidad').value);
+        const tasa = parseFloat(document.getElementById('tasa').value);
+        const visual = document.getElementById('resultado');
+
+        if (isNaN(cantidad) || isNaN(tasa)) {
+            visual.innerText = "Por favor, ingresa números válidos.";
+            visual.style.color = "red";
+            return;
+        }
+
+        const operacion = cantidad * tasa;
+        visual.innerText = "El resultado es " + operacion.toFixed(2);
+        visual.style.color = "#333";
+    }
+</script>
+
+</body>
+</html>
